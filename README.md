@@ -1,0 +1,5 @@
+# MRANTI Data Intelligence
+Upload index.html to the repository root and enable GitHub Pages from main / root. The public prototype contains synthetic data only.
+For production deploy the page and API on the same protected Cloudflare origin. Enforce Cloudflare Access with authorised MRANTI users and validate identity on every API request. Keep Snowflake service credentials in Worker secrets; use a least-privilege role and rate limits. Do not publish actual data to GitHub.
+The frontend expects GET /api/dashboard?module=utilities or usage returning {metrics:[[label,formattedValue]],monthly:[[label,numericValue]],note,updatedAt}. POST /api/chat accepts {module,question} and returns {answer}. Implement server-side fixed module mappings; never accept SQL or agent names from the browser. Use Snowflake SQL API for approved views and Cortex Agents API for existing agents. Actual schema and agent names must be confirmed. Configure and test both endpoints before setting LIVE=true. Backend not included; demo is not a live Snowflake connection.
+Docs: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run
